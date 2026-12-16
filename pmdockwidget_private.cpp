@@ -185,10 +185,10 @@ bool PMDockSplitter::eventFilter(QObject *o, QEvent *e)
       child1->setUpdatesEnabled(mOpaqueResize);
       if (orientation == Qt::Horizontal) {
         if (!mOpaqueResize) {
-          int position = checkValue( mapFromGlobal(mev->globalPos()).y() );
+          int position = checkValue( mapFromGlobal(mev->globalPosition()).y() );
           divider->move( 0, position );
         } else {
-          xpos = factor * checkValue( mapFromGlobal(mev->globalPos()).y() ) / height();
+          xpos = factor * checkValue( mapFromGlobal(mev->globalPosition()).y() ) / height();
           resizeEvent(0);
           divider->repaint();
         }
@@ -197,7 +197,7 @@ bool PMDockSplitter::eventFilter(QObject *o, QEvent *e)
           int position = checkValue( mapFromGlobal(QCursor::pos()).x() );
           divider->move( position, 0 );
         } else {
-          xpos = factor * checkValue( mapFromGlobal( mev->globalPos()).x() ) / width();
+          xpos = factor * checkValue( mapFromGlobal( mev->globalPosition()).x() ) / width();
           resizeEvent(0);
           divider->repaint();
         }
@@ -209,11 +209,11 @@ bool PMDockSplitter::eventFilter(QObject *o, QEvent *e)
       child1->setUpdatesEnabled(true);
       mev= (QMouseEvent*)e;
       if (orientation == Qt::Horizontal){
-        xpos = factor* checkValue( mapFromGlobal(mev->globalPos()).y() ) / height();
+        xpos = factor* checkValue(mapFromGlobal(mev->globalPosition()).y()) / height();
         resizeEvent(0);
         divider->repaint();
       } else {
-        xpos = factor* checkValue( mapFromGlobal(mev->globalPos()).x() ) / width();
+        xpos = factor* checkValue(mapFromGlobal(mev->globalPosition()).x()) / width();
         resizeEvent(0);
         divider->repaint();
       }
@@ -308,7 +308,7 @@ PMDockButton_Private::~PMDockButton_Private()
 
 void PMDockButton_Private::drawButton( QPainter* p )
 {
-  p->fillRect( 0, 0, width(), height(), QBrush(QPalette( palette() ).brush( QPalette::Background ) ) );
+  p->fillRect(0, 0, width(), height(), QBrush(QPalette(palette()).brush(QPalette::Window)));
 #if 1
   // ### TODO: is the centering done automatically or do we need some codelike for KDE3 (see below the #else part)
   icon().paint( p, rect() );
@@ -378,5 +378,4 @@ void PMDockWidgetPrivate::slotFocusEmbeddedWidget(QWidget* w)
 }
 
 #ifndef NO_INCLUDE_MOCFILES // for Qt-only projects, because tmake doesn't take this name
-#include "pmdockwidget_private.moc"
 #endif

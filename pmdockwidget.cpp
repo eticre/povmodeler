@@ -240,17 +240,25 @@ PMDockWidgetHeaderDrag::PMDockWidgetHeaderDrag( PMDockWidgetAbstractHeader* pare
 {
 }
 
+/*void PMDockWidgetHeaderDrag::paintEvent( QPaintEvent* )
+{
+    QPainter paint;
+
+    paint.begin( this );
+    QStyleOption qso;
+    qso.init(this);
+    qso.rect = QRect( 0, 0, width(), height() );
+    style()->drawPrimitive( QStyle::PE_FrameDockWidget, &qso, &paint, this );
+    paint.end();
+}*/
 void PMDockWidgetHeaderDrag::paintEvent( QPaintEvent* )
 {
-	QPainter paint;
-
-	paint.begin( this );
-	QStyleOption qso;
-	qso.init(this);
-	qso.rect = QRect( 0, 0, width(), height() );
+    QPainter paint( this );
+    QStyleOptionDockWidget qso;
+    qso.initFrom( this );
     style()->drawPrimitive( QStyle::PE_FrameDockWidget, &qso, &paint, this );
-	paint.end();
 }
+
 /*************************************************************************/
 PMDockWidgetAbstractHeader::PMDockWidgetAbstractHeader( PMDockWidget* parent )
 		:QFrame( parent )
@@ -262,7 +270,7 @@ PMDockWidgetHeader::PMDockWidgetHeader( PMDockWidget* parent )
 {
 	layout = new QHBoxLayout( this );
 	layout->setSpacing( 0 );
-	layout->setMargin( 0 );
+    layout->setContentsMargins( 0,0,0,0 );
 
 	drag = new PMDockWidgetHeaderDrag( this, parent );
 
@@ -388,7 +396,7 @@ PMDockWidget::PMDockWidget(PMDockManager* dockManager, const QPixmap &pixmap, QW
 
 	layout = new QVBoxLayout( this );
 	layout->setSpacing( 0 );
-	layout->setMargin( 0 );
+    layout->setContentsMargins( 0,0,0,0 );
 
 	manager = dockManager;
 	manager->childDock->append( this );
@@ -461,7 +469,7 @@ void PMDockWidget::setHeader( PMDockWidgetAbstractHeader* h )
 		header = h;
 		layout = new QVBoxLayout( this );
 		layout->setSpacing( 0 );
-		layout->setMargin( 0 );
+        layout->setContentsMargins( 0,0,0,0 );
 		layout->addWidget( header );
 		setWidget( widget );
 	} else {
@@ -923,16 +931,41 @@ void PMDockWidget::undock()
 					split->deactivate();
 					if ( split->getFirst() == parentOfTab ){
 						split->activate( lastTab );
+
+                        if (qobject_cast<PMDockWidget*>(split->parent())->splitterOrientation == Qt::Vertical)
+                        {
+                            if (auto* dock = qobject_cast<PMDockWidget*>(split->getAnother(parentOfTab)))
+                                emit dock->docking(parentOfTab, PMDockWidget::DockLeft);
+                        }
+                        else
+                        {
+                            if (auto* dock = qobject_cast<PMDockWidget*>(split->getAnother(parentOfTab)))
+                                emit dock->docking(parentOfTab, PMDockWidget::DockTop);
+                        }
+                        /*
 						if ( ((PMDockWidget*)split->parent())->splitterOrientation == Qt::Vertical )
-							emit ((PMDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, PMDockWidget::DockLeft );
+                            emit (((PMDockWidget*)split->getAnother(parentOfTab)))->docking( parentOfTab, PMDockWidget::DockLeft );
 						else
-							emit ((PMDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, PMDockWidget::DockTop );
-					} else {
-                        split->activate( nullptr, lastTab );
+                            emit (((PMDockWidget*)split->getAnother(parentOfTab)))->docking( parentOfTab, PMDockWidget::DockTop );
+                        */
+                    } else {
+                        split->activate(nullptr, lastTab);
+                        if (qobject_cast<PMDockWidget*>(split->parent())->splitterOrientation == Qt::Vertical)
+                        {
+                            if (auto* dock = qobject_cast<PMDockWidget*>(split->getAnother(parentOfTab)))
+                                emit dock->docking( parentOfTab, PMDockWidget::DockRight);
+                        }
+                        else
+                        {
+                            if (auto* dock = qobject_cast<PMDockWidget*>(split->getAnother(parentOfTab)))
+                                emit dock->docking(parentOfTab, PMDockWidget::DockBottom);
+                        }
+                        /*
 						if ( ((PMDockWidget*)split->parent())->splitterOrientation == Qt::Vertical )
 							emit ((PMDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, PMDockWidget::DockRight );
 						else
 							emit ((PMDockWidget*)split->getAnother(parentOfTab))->docking( parentOfTab, PMDockWidget::DockBottom );
+                        */
 					}
 					split->show();
 				} else {
@@ -1019,7 +1052,7 @@ void PMDockWidget::setWidget( QWidget* mw )
 
 	layout = new QVBoxLayout( this );
 	layout->setSpacing( 0 );
-	layout->setMargin( 0 );
+    layout->setContentsMargins( 0,0,0,0 );
 
 	layout->addWidget( header );
 	layout->addWidget( widget,1 );
@@ -1598,17 +1631,28 @@ void PMDockManager::drop()
     childDockWidgetList = nullptr;
 
 	if ( dropCancel ) return;
-    if ( !currentMoveWidget && (  (currentDragWidget->eDocking & ( int )PMDockWidget::DockDesktop ) == 0 ) ) {
+    //if ( !currentMoveWidget && (  (currentDragWidget->eDocking & ( int )PMDockWidget::DockDesktop ) == 0 ) ) {
 		// TODO is this neede here? we already cleared the drag rect
 		/*
 		d->dragRect = QRect();  // cancel drawing
 		drawDragRectangle();    // only the old rect will be deleted
 		*/
-		return;
-	}
-	if ( !currentMoveWidget && !currentDragWidget->parent() ) {
-		currentDragWidget->move( QCursor::pos() - d->dragOffset );
-	}
+    //	return;
+    //}
+    if (!currentMoveWidget && currentDragWidget && ((currentDragWidget->eDocking & (int)PMDockWidget::DockDesktop) == 0)) {
+        // TODO is this neede here? we already cleared the drag rect
+        /*
+    d->dragRect = QRect();  // cancel drawing
+    drawDragRectangle();    // only the old rect will be deleted
+    */
+        return;
+    }
+    //if ( !currentMoveWidget && !currentDragWidget->parent() ) {
+    //	currentDragWidget->move( QCursor::pos() - d->dragOffset );
+    //}
+    if ( !currentMoveWidget && currentDragWidget && !currentDragWidget->parent() ) {
+        currentDragWidget->move( QCursor::pos() - d->dragOffset );
+    }
 	else if (currentDragWidget) {
 		int splitPos = currentDragWidget->d->splitPosInPercent;
 		// do we have to calculate 100%-splitPosInPercent?
@@ -1820,5 +1864,4 @@ void PMDockArea::setMainDockWidget( PMDockWidget* mdw )
 
 
 #ifndef NO_INCLUDE_MOCFILES // for Qt-only projects, because tmake doesn't take this name
-#include "pmdockwidget.moc"
 #endif

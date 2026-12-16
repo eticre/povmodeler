@@ -41,7 +41,7 @@ PMGridSettings::PMGridSettings( QWidget* parent )
    QGroupBox* gb;
 
    vlayout = new QVBoxLayout( this );
-   vlayout->setMargin( 0 );
+   vlayout->setContentsMargins( 0,0,0,0 );
    gb = new QGroupBox( "Displayed Grid", this );
    vlayout->addWidget( gb );
    gvl = new QVBoxLayout( gb );
@@ -68,8 +68,9 @@ PMGridSettings::PMGridSettings( QWidget* parent )
    gvl = new QVBoxLayout( gb );
 //TODO PORT QT5    gvl->setSpacing( QDialog::spacingHint() );
 //TODO PORT QT5    gvl->setMargin( QDialog::marginHint() );
-   gvl->addSpacing( 10 );
-
+   //gvl->addSpacing( 1 );
+   gvl->setContentsMargins(0,0,0,0);
+   gvl->setSpacing(0);
    hlayout = new QHBoxLayout();
    gvl->addLayout( hlayout );
    grid = new QGridLayout();
@@ -187,4 +188,3 @@ void PMGridSettings::applySettings()
       emit repaintViews();
 }
 
-#include "pmgridsettings.moc"

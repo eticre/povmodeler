@@ -435,7 +435,7 @@ void PMTreeView::mousePressEvent( QMouseEvent* e )
 
    if( item )
    {
-      if( e->button() == Qt::LeftButton || e->button() == Qt::MidButton )
+      if( e->button() == Qt::LeftButton || e->button() == Qt::MiddleButton )
       {
          m_pressed = true;
          m_pressedPos = e->pos();

@@ -838,4 +838,3 @@ QString PMTreeViewFactory::description( ) const
    return i18n( "Object Tree" );
 }
 
-#include "pmtreeview.moc"

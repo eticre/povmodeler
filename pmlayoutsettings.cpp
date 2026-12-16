@@ -47,10 +47,14 @@ PMLayoutSettings::PMLayoutSettings( QWidget* parent )
    QVBoxLayout* gvle;
 
    vlayout = new QVBoxLayout( this );
+   vlayout->setContentsMargins(0,0,0,0);
+
 //TODO PORT QT5    vlayout->setSpacing( QDialog::spacingHint() );
-   vlayout->setMargin( 0 );
+   vlayout->setContentsMargins( 0,0,0,0 );
 
    hlayout = new QHBoxLayout();
+   hlayout->setContentsMargins(0,0,0,0);
+
    vlayout->addLayout( hlayout );
    hlayout->addWidget( new QLabel( tr( "Default view layout:" ), this ) );
    m_pDefaultLayout = new QComboBox( this );
@@ -62,7 +66,8 @@ PMLayoutSettings::PMLayoutSettings( QWidget* parent )
    gvl = new QVBoxLayout( gb );
 //TODO PORT QT5    gvl->setSpacing( QDialog::spacingHint() );
 //TODO PORT QT5    gvl->setMargin( QDialog::marginHint() );
-   gvl->addSpacing( 10 );
+   //gvl->addSpacing( 10 );
+   gvl->setContentsMargins(0,0,0,0);
    
    grid = new QGridLayout();
    gvl->addLayout( grid );
@@ -85,10 +90,14 @@ PMLayoutSettings::PMLayoutSettings( QWidget* parent )
    gbe = new QGroupBox( tr( "View Layout" ), gb );
    gvl->addWidget( gbe );
    gvle = new QVBoxLayout( gbe );
+   gvle->setContentsMargins(0,0,0,0);
+
 //TODO PORT QT5    gvle->setSpacing( QDialog::spacingHint() );
 //TODO PORT QT5    gvle->setMargin( QDialog::marginHint() );
    gvle->addSpacing( 10 );
    ghe = new QHBoxLayout();
+   ghe->setContentsMargins(0,0,0,0);
+
    gvle->addLayout( ghe );
    ghe->addWidget( new QLabel( tr( "Name:" ), gbe ) );
    m_pViewLayoutName = new QLineEdit( gbe );
@@ -809,6 +818,7 @@ void PMLayoutSettings::displayCustomOptions()
             connect( m_pCustomOptionsWidget, SIGNAL( viewTypeDescriptionChanged() ),
                      SLOT( slotViewTypeDescriptionChanged() ) );
             QHBoxLayout* hl = new QHBoxLayout( m_pCustomOptionsHolder );
+            hl->setContentsMargins(0,0,0,0);
 //TODO PORT QT5             hl->setSpacing( QDialog::spacingHint() );
             hl->addWidget( m_pCustomOptionsWidget );
             m_pCustomOptionsWidget->show();
@@ -836,4 +846,3 @@ void PMLayoutSettings::slotViewTypeDescriptionChanged()
    }
 }
 
-#include "pmlayoutsettings.moc"

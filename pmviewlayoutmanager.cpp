@@ -17,7 +17,7 @@
 *                                                                        *
 **************************************************************************/
 #include "pmshell.h"
-#include "pmdebug.h"
+//#include "pmdebug.h"
 #include "pmviewfactory.h"
 #include "pmviewlayoutmanager.h"
 #include "pmdockwidget_private.h"
@@ -27,7 +27,7 @@
 #include <QLineEdit>
 #include <QLayout>
 #include <QTextStream>
-#include <QTextCodec>
+//#include <QTextCodec>
 #include <QVBoxLayout>
 #include <QListWidget>
 #include <QPushButton>
@@ -717,7 +717,7 @@ void PMViewLayoutManager::loadData()
 
    QDomNode c = e.firstChild();
 
-   QString str;
+   //QString str;
 
    while( !c.isNull() )
    {
@@ -763,7 +763,8 @@ void PMViewLayoutManager::saveData()
    }
    doc.appendChild( e );
    QTextStream str( &file );
-   str.setCodec( QTextCodec::codecForName( "UTF-8" ) );
+   //qt5 to qt6 str.setCodec( QTextCodec::codecForName( "UTF-8" ) );
+   str.setEncoding(QStringConverter::Utf8);
    str << doc.toString();
    file.close();
 }
@@ -903,21 +904,22 @@ PMSaveViewLayoutDialog::PMSaveViewLayoutDialog( PMShell* parent )
 
    QWidget* w = new QWidget( this );
    QVBoxLayout* vl = new QVBoxLayout( w );
-//TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   vl->setContentsMargins( 0,0,0,0 );
+   //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
+   //vl->setMargin( 0 );
 
    QLabel* l = new QLabel( tr( "Enter view layout name:" ), w );
    vl->addWidget( l );
 
    m_pLayoutName = new QLineEdit( w );
    vl->addWidget( m_pLayoutName );
-   connect( m_pLayoutName, SIGNAL( textChanged( const QString& ) ),
-            SLOT( slotNameChanged( const QString& ) ) );
+   connect(m_pLayoutName, SIGNAL(textChanged(QString)),
+            SLOT(slotNameChanged(QString)));
 
    QListWidget* lb = new QListWidget( w );
    vl->addWidget( lb );
-   connect( lb, SIGNAL( currentTextChanged( const QString& ) ),
-            SLOT( slotNameSelected( const QString& ) ) );
+   connect( lb, SIGNAL( currentTextChanged(QString)),
+            SLOT(slotNameSelected(QString)));
    lb->addItems( PMViewLayoutManager::theManager()->availableLayouts() );
 
    connect( okButton,SIGNAL( clicked() ),this,SLOT( slotOk() ) );
@@ -963,4 +965,3 @@ void PMSaveViewLayoutDialog::slotNameSelected( const QString& s )
    m_pLayoutName->setText( s );
 }
 
-#include "pmviewlayoutmanager.moc"

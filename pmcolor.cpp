@@ -19,9 +19,8 @@
 #include "pmcolor.h"
 #include "pmvector.h"
 #include "pmmath.h"
-
-#include "pmdebug.h"
-
+#include <QIODevice>
+#include <QDebug>
 #include <qtextstream.h>
 #include <qstring.h>
 

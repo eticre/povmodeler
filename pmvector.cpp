@@ -21,6 +21,7 @@
 #include "pmmatrix.h"
 #include "pmdebug.h"
 
+#include <qevent.h>
 #include <qtextstream.h>
 #include <stdio.h>
 #include <stdlib.h>

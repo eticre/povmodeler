@@ -56,9 +56,9 @@ void PMPhotonsEdit::createTopWidgets()
    m_pPassThrough = new QCheckBox( tr( "Pass through" ), this );
    m_pAreaLight = new QCheckBox( tr( "Area light" ), this );
 
-	hl = new QHBoxLayout( m_pLayoutWidget );
-//TODO PORT QT5 	hl->setSpacing( QDialog::spacingHint() );
-	hl->setMargin( 0 );
+   hl = new QHBoxLayout( m_pLayoutWidget );
+   //TODO PORT QT5 	hl->setSpacing( QDialog::spacingHint() );
+   //hl->setMargin( 0 );
    gl = new QGridLayout();
    hl->addLayout( gl );
    gl->addWidget( m_pTarget, 0, 0, 1, 2 );
@@ -164,4 +164,3 @@ void PMPhotonsEdit::slotTargetClicked()
 	emit dataChanged();
 }
 
-#include "pmphotonsedit.moc"

@@ -48,7 +48,7 @@ PMPovraySettings::PMPovraySettings( QWidget* parent )
 
    vlayout = new QVBoxLayout( this );
 
-   vlayout->setMargin( 0 );
+   vlayout->setContentsMargins( 0,0,0,0 );
 
    gb = new QGroupBox( "Povray Command", this );
    gvl = new QVBoxLayout( gb );
@@ -108,8 +108,8 @@ PMPovraySettings::PMPovraySettings( QWidget* parent )
    gvl->addLayout( hlayout );
    m_pLibraryPaths = new QListWidget( gb );
 
-   connect( m_pLibraryPaths, SIGNAL( currentRowChanged( int ) ),
-                             SLOT( slotPathSelected( int ) ) );
+   connect( m_pLibraryPaths, SIGNAL(currentRowChanged(int)),
+                             SLOT(slotPathSelected(int)));
 
    hlayout->addWidget( m_pLibraryPaths );
 
@@ -117,7 +117,7 @@ PMPovraySettings::PMPovraySettings( QWidget* parent )
    hlayout->addLayout( bl );
    m_pAddLibraryPath = new QPushButton( "Add...", gb );
 
-   connect( m_pAddLibraryPath, SIGNAL( clicked() ), SLOT( slotAddPath() ) );
+   connect( m_pAddLibraryPath, SIGNAL(clicked()), SLOT(slotAddPath()));
 
    bl->addWidget( m_pAddLibraryPath );
    m_pRemoveLibraryPath = new QPushButton( "Remove", gb );
@@ -223,7 +223,7 @@ void PMPovraySettings::slotAddPath()
    }
    else
    {
-      QUrl url;
+      //QUrl url;
       QString path = QFileDialog::getExistingDirectory( this ,"dir" , QString() );
       if( !path.isEmpty() )
       {
@@ -340,4 +340,3 @@ void PMPovraySettings::slotBrowsePovrayDocumentation()
       m_pDocumentationPath->setText( str );
 }
 
-#include "pmpovraysettings.moc"

@@ -201,4 +201,3 @@ void PMHeightFieldEdit::slotFileNameClicked()
    }
 }
 
-#include "pmheightfieldedit.moc"

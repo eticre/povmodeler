@@ -48,7 +48,7 @@ const int timerIntervall = 1000;
 PMPovrayWidget::PMPovrayWidget()
 {
    QVBoxLayout* topLayout = new QVBoxLayout( this );
-   topLayout->setMargin( 0 );
+   //topLayout->setMargin( 0 );
    topLayout->addStretch();
 
    QHBoxLayout* renderLayout = new QHBoxLayout();
@@ -424,4 +424,3 @@ void PMPovrayWidget::showSpeed( double pps )
    m_pProgressLabel->setText( "running, %1 pixels/second" + num );
 }
 
-#include "pmpovraywidget.moc"

@@ -40,7 +40,7 @@ PMPreviewSettings::PMPreviewSettings( QWidget* parent )
    QGroupBox* gb;
 
    vlayout = new QVBoxLayout( this );
-   vlayout->setMargin( 0 );
+   vlayout->setContentsMargins( 0,0,0,0 );
    
    hlayout = new QHBoxLayout();
    vlayout->addLayout( hlayout );
@@ -216,4 +216,3 @@ void PMPreviewSettings::applySettings()
    PMDialogEditBase::setPreviewFloorColor2( getStyleColor( m_pFloorColor2->styleSheet() ) );
 }
 
-#include "pmpreviewsettings.moc"

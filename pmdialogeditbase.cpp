@@ -181,7 +181,7 @@ void PMDialogEditBase::displayObject( PMObject* o )
          vl->addWidget( new QLabel( "Texture preview:", m_pTexturePreviewWidget ) );
          m_pRenderFrame = new QWidget( m_pTexturePreviewWidget );
          QVBoxLayout *pRenderFrameVBoxLayout = new QVBoxLayout( m_pRenderFrame );
-         pRenderFrameVBoxLayout->setMargin( 0 );
+         //pRenderFrameVBoxLayout->setMargin( 0 );
          m_pRenderFrame->show();
          labelPreviewImage = new QLabel(); // visualize preview image
          pRenderFrameVBoxLayout->addWidget( labelPreviewImage );
@@ -680,4 +680,3 @@ void PMDialogEditBase::slotPreviewImage( QImage img )
   //labelPreviewImage->setPixmap( QPixmap::fromImage( img ) );
 }
 
-#include "pmdialogeditbase.moc"

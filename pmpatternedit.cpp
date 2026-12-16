@@ -115,7 +115,7 @@ void PMPatternEdit::createTopWidgets()
    m_pCrackleWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pCrackleWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    hl = new QHBoxLayout();
    vl->addLayout( hl );
    hl->addWidget( new QLabel( tr( "Form:" ), m_pCrackleWidget ) );
@@ -142,7 +142,7 @@ void PMPatternEdit::createTopWidgets()
    m_pDensityWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pDensityWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    hl = new QHBoxLayout();
    vl->addLayout( hl );
    hl->addWidget( new QLabel( tr( "File:" ), m_pDensityWidget ) );
@@ -174,7 +174,7 @@ void PMPatternEdit::createTopWidgets()
    m_pFractalWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pFractalWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    hl = new QHBoxLayout();
    vl->addLayout( hl );
    m_pFractalMagnet = new QCheckBox( tr( "Magnet" ), m_pFractalWidget );
@@ -244,7 +244,7 @@ void PMPatternEdit::createTopWidgets()
    m_pSlopeWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pSlopeWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    hl = new QHBoxLayout();
    vl->addLayout( hl );
    m_pPointAt = new PMVectorEdit( "x", "y", "z", m_pSlopeWidget );
@@ -328,7 +328,7 @@ void PMPatternEdit::createTopWidgets()
    m_pTurbulenceWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pTurbulenceWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    hl = new QHBoxLayout();
    vl->addLayout( hl );
    hl->addWidget(  new QLabel( tr( "Value:" ), m_pTurbulenceWidget ) );
@@ -1263,4 +1263,3 @@ void PMPatternEdit::slotTurbulenceClicked()
    emit sizeChanged();
 }
 
-#include "pmpatternedit.moc"

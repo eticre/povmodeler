@@ -42,8 +42,8 @@ PMObjectLibrarySettings::PMObjectLibrarySettings( QWidget* parent )
       : PMSettingsDialogPage( parent )
 {
    QVBoxLayout* vlayout = new QVBoxLayout( this );
-//TODO PORT QT5    vlayout->setSpacing( QDialog::spacingHint() );
-   vlayout->setMargin( 0 );
+   //qt4 vlayout->setSpacing( QDialog::spacingHint() );
+   vlayout->setContentsMargins( 0,0,0,0 );
 
    QGroupBox* gb = new QGroupBox( tr( "Libraries" ), this );
    vlayout->addWidget( gb );
@@ -159,7 +159,7 @@ void PMObjectLibrarySettings::slotCreateObjectLibrary()
    {
       libfilename = h.name();
       //h.setPath( KStandardDirs::locateLocal( "appdata", "library/" ) + libfilename.trimmed() + "/" );
-      h.setPath( QStandardPaths::writableLocation( QStandardPaths::DataLocation ) + QLatin1Char('/') + "library/" + libfilename.trimmed() + "/" );
+      h.setPath( QStandardPaths::writableLocation( QStandardPaths::AppDataLocation ) + QLatin1Char('/') + "library/" + libfilename.trimmed() + "/" );
       // Create the new library
       switch( h.createLibrary() )
       {
@@ -206,4 +206,3 @@ void PMObjectLibrarySettings::slotObjectLibraryChanged()
    }
 }
 
-#include "pmobjectlibrarysettings.moc"

@@ -41,7 +41,7 @@ PMColorSettings::PMColorSettings( QWidget* parent )
    QGridLayout* grid;
 
    vlayout = new QVBoxLayout( this );
-   vlayout->setMargin( 0 );
+   vlayout->setContentsMargins( 0,0,0,0 );
    grid = new QGridLayout();
    ww->setLayout( grid );
    vlayout->addLayout( grid );
@@ -209,4 +209,3 @@ void PMColorSettings::applySettings()
       emit repaintViews();
 }
 
-#include "pmcolorsettings.moc"

@@ -157,4 +157,3 @@ void PMPluginSettings::slotSelectionChanged()
       m_pToggle->setEnabled( false );
 }
 
-#include "pmpluginsettings.moc"

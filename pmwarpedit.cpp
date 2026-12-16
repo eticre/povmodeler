@@ -67,7 +67,7 @@ void PMWarpEdit::createTopWidgets()
    m_pRepeatWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pRepeatWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    gl = new QGridLayout();
    vl->addLayout( gl );
    m_pDirectionLabel = new QLabel( tr( "Direction:" ), m_pRepeatWidget );
@@ -87,7 +87,7 @@ void PMWarpEdit::createTopWidgets()
    m_pBlackHoleWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pBlackHoleWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    m_pLocationLabel = new QLabel( tr( "Location:" ), m_pBlackHoleWidget );
    m_pLocationEdit = new PMVectorEdit( "x", "y", "z", m_pBlackHoleWidget );
    hl = new QHBoxLayout();
@@ -131,7 +131,7 @@ void PMWarpEdit::createTopWidgets()
    m_pTurbulenceWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pTurbulenceWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    m_pValueVectorLabel = new QLabel( tr( "Value:" ), m_pTurbulenceWidget );
    m_pValueVectorEdit = new PMVectorEdit( "x", "y", "z", m_pTurbulenceWidget );
    hl = new QHBoxLayout();
@@ -161,7 +161,7 @@ void PMWarpEdit::createTopWidgets()
    m_pMappingWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pMappingWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   //vl->setMargin( 0 );
    label = new QLabel( tr( "Orientation:" ), m_pMappingWidget );
    m_pOrientationEdit = new PMVectorEdit( "x", "y", "z", m_pMappingWidget );
    hl = new QHBoxLayout();
@@ -430,4 +430,3 @@ void PMWarpEdit::slotComboChanged( int c )
    emit sizeChanged();
 }
 
-#include "pmwarpedit.moc"

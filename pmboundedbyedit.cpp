@@ -60,4 +60,3 @@ void PMBoundedByEdit::displayObject( PMObject* o )
       qCritical(  ) << "PMBoundedByEdit: Can't display object\n";
 }
 
-#include "pmboundedbyedit.moc"

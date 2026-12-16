@@ -148,7 +148,7 @@ void PMFinishEdit::createTopWidgets()
    m_pReflectionWidget = new QWidget( this );
    QVBoxLayout* vl = new QVBoxLayout( m_pReflectionWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   vl->setContentsMargins( 0,0,0,0 );
    QGridLayout* gl = new QGridLayout();
    vl->addLayout( gl );
    m_pEnableReflectionMinEdit = new QCheckBox( tr( "Minimum:" ),
@@ -526,4 +526,3 @@ void PMFinishEdit::slotRefMetallicClicked()
    emit dataChanged();
 }
 
-#include "pmfinishedit.moc"

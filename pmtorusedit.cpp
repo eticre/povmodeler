@@ -107,5 +107,4 @@ bool PMTorusEdit::isDataValid()
 }
 
 
-#include "pmtorusedit.moc"
 

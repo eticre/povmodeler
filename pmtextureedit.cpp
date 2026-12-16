@@ -64,4 +64,3 @@ void PMTextureEdit::saveContents()
    }
 }
 
-#include "pmtextureedit.moc"

@@ -106,4 +106,3 @@ QWidget * PMSpinBoxAction::createWidget( QWidget * parent )
 	return spinBox;
 }
 
-#include "pmactions.moc"

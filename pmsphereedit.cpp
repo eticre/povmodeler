@@ -96,4 +96,3 @@ bool PMSphereEdit::isDataValid()
 }
 
 
-#include "pmsphereedit.moc"

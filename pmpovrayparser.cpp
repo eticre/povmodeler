@@ -3273,8 +3273,8 @@ bool PMPovrayParser::parseSor( PMSurfaceOfRevolution* pNewSor )
             if( approxZero( ( *it1 )[1] - ( *it3 )[1], c_sorTolerance ) )
             {
                printError( ( "The v coordinate of point " +
-                             QString( pnr+1 ) + " and " +
-                             QString( pnr+3 ) + " must be different; fixed" ) );
+                             QString::number(pnr+1) + " and " +
+                             QString::number(pnr+3) + " must be different; fixed" ) );
                if( pnr == 0 )
                   ( *it1 )[1] = ( *it3 )[1] - c_sorTolerance;
                else
@@ -3409,18 +3409,17 @@ bool PMPovrayParser::parseMatrix( PMPovrayMatrix* matrix )
 {
    PMVector v;
 
-   if( !parseToken( MATRIX_TOK ), "matrix" )
+    if( !parseToken(MATRIX_TOK, "matrix"))
       return false;
-   if( !parseVectorLiteral( v ) )
+    if( !parseVectorLiteral( v ) )
       return false;
-
-   if( v.size() != 12 )
-   {
-      printError( ( "Wrong number of matrix values." ) );
-      v.resize( 12 );
-   }
-   matrix->setValues( v );
-   return true;
+    if( v.size() != 12 )
+    {
+        printError( ( "Wrong number of matrix values." ) );
+        v.resize( 12 );
+    }
+    matrix->setValues( v );
+    return true;
 }
 
 bool PMPovrayParser::parseBoundedBy( PMBoundedBy* bound )

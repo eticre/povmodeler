@@ -22,6 +22,7 @@
 #include "pmvector.h"
 #include "pmdebug.h"
 
+#include <qevent.h>
 #include <qtextstream.h>
 
 PMMatrix::PMMatrix()

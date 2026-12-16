@@ -58,7 +58,7 @@ void PMLinkEdit::init()
 
    QGridLayout* grid = new QGridLayout( this );
 //TODO PORT QT5    grid->setSpacing( QDialog::spacingHint() );
-   grid->setMargin( 0 );
+   //grid->setMargin( 0 );
 
    grid->addWidget( new QLabel( tr( "Prototype:" ), this ), 0, 0 );
    grid->setColumnStretch( 0, 0 );
@@ -152,4 +152,3 @@ void PMLinkEdit::slotClearClicked()
    emit dataChanged();
 }
 
-#include "pmlinkedit.moc"

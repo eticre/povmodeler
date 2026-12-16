@@ -23,12 +23,12 @@
 #include "pmrendermanager.h"
 #include "pmviewstructure.h"
 #include "pmobject.h"
-#include "pmdeclare.h"
 #include "pmcamera.h"
 #include "pmquickcolor.h"
 #include "pmdefaults.h"
 #include "pmgraphicalobject.h"
 #include "pmmath.h"
+#include "pmdeclare.h"
 
 #include <QApplication>
 #include <QBitmap>
@@ -36,8 +36,6 @@
 //Added by qt3to4:
 #include <QTimerEvent>
 #include <QSettings>
-#include <time.h>
-#include <stdio.h>
 #include <math.h>
 
 
@@ -45,7 +43,7 @@
 #include <OpenGL/glu.h>
 #else
 #include <GL/glu.h> // Only needed for gluPerspective
-#include <QtX11Extras/QX11Info>
+//#include <QtX11Extras/QX11Info>
 #endif
 #include <QAbstractEventDispatcher>
 #include <QSurfaceFormat>
@@ -75,7 +73,7 @@ PMRenderManager* PMRenderManager::theManager()
    {
       s_pManager = new PMRenderManager;
    }
-
+   //openglview s_pManager->show();
    return s_pManager;
 }
 
@@ -118,7 +116,7 @@ PMRenderManager::PMRenderManager( QWidget *parent )
 
 
     QSurfaceFormat format;
-    format.setProfile( QSurfaceFormat::CoreProfile );
+    format.setProfile(QSurfaceFormat::CompatibilityProfile);
     this->setFormat( format );
 }
 
@@ -304,14 +302,18 @@ void PMRenderManager::renderTask()
       // render the views sequential
       while( !m_renderTasks.isEmpty() && !m_bStopTask && !m_bStartTask )
       {
-         // reset the member variables for rendering
-         m_pCurrentTask = m_renderTasks.first();
-         m_pCurrentGlView = m_pCurrentTask->view();
-         emit renderingStarted( m_pCurrentGlView );
-         this->setGeometry( m_pCurrentGlView->geometry() );
-         *m_pResize = QResizeEvent( m_pCurrentGlView->size(), this->size() );
-         this->resizeEvent( m_pResize );
+          // reset the member variables for rendering
+          m_pCurrentTask = m_renderTasks.first();
+          m_pCurrentGlView = m_pCurrentTask->view();
+          emit renderingStarted( m_pCurrentGlView );
+          this->setGeometry( m_pCurrentGlView->geometry() );
+         //qt5 to qt6 *m_pResize = QResizeEvent(m_pCurrentGlView->size(), this->size());
+         delete m_pResize;
+         m_pResize = new QResizeEvent(m_pCurrentGlView->size(), this->size());
+         this->resizeEvent(m_pResize);
+         //resizeEvent(m_pResize);
          m_bTaskIsRunning = true;
+
          this->makeCurrent();
 
          m_renderedLines = 0;
@@ -382,12 +384,27 @@ void PMRenderManager::renderTask()
             emit aboutToUpdate( m_pCurrentGlView );
 
             if( m_bStopTask || m_bStartTask ) break;
+            //QImage imagee = this->grabFramebuffer();
+            //imagee.save("/home/eticre/xxx.png");
+            ////m_pCurrentGlView->setRenderedScene( QPixmap::fromImage( image ) );
 
-            QImage image = this->grabFramebuffer();
-            //image.save("/home/alberto/xxx.png");
-            m_pCurrentGlView->setRenderedScene( QPixmap::fromImage( image ) );
             //this->context()->swapBuffers( this->context()->surface() );
             //glFinish();
+
+            QImage image(width(), height(), QImage::Format_RGBA8888);
+
+            glReadPixels(
+                0,
+                0,
+                width(),
+                height(),
+                GL_RGBA,
+                GL_UNSIGNED_BYTE,
+                image.bits());
+
+            image = image.flipped(Qt::Vertical);
+
+            m_pCurrentGlView->setRenderedScene(QPixmap::fromImage(image));
 
             emit renderingFinished( m_pCurrentGlView );
 
@@ -1645,4 +1662,3 @@ void PMRenderManager::restoreConfig()
    m_highDetailCameraView = qset.value( "HighDetailCameraViews", m_highDetailCameraView ).value<bool>();
 }
 
-#include "pmrendermanager.moc"

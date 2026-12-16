@@ -21,9 +21,6 @@
 #include "pmcamera.h"
 #include "pmscene.h"
 #include "pmdatachangecommand.h"
-#include "pmdebug.h"
-#include "pmdefaults.h"
-
 #include <math.h>
 #include <QMenu>
 #include <QPainter>
@@ -361,7 +358,7 @@ void PMGLView::mousePressEvent( QMouseEvent* e )
       }
    }
 
-   if( e->button() == Qt::MidButton )
+   if( e->button() == Qt::MiddleButton )
    {
       m_bMidMousePressed = true;
       m_mousePos = e->pos();
@@ -438,7 +435,7 @@ void PMGLView::mouseReleaseEvent( QMouseEvent* e )
       m_autoScrollTimer.stop();
    }
 
-   if( e->button() & Qt::MidButton )
+   if( e->button() & Qt::MiddleButton )
       m_bMidMousePressed = false;
 
    m_bSelectUnderMouse = false;
@@ -1511,7 +1508,8 @@ PMGLViewOptionsWidget::PMGLViewOptionsWidget( QWidget* parent,
 
    QHBoxLayout* hl = new QHBoxLayout( this );
 //TODO PORT QT5    hl->setSpacing( QDialog::spacingHint() );
-   hl->setMargin( 0 );
+   hl->setContentsMargins(0,0,0,0);
+   hl->setSpacing(0);
    QLabel* l = new QLabel( tr( "3D view type:" ), this );
    hl->addWidget( l );
 
@@ -1583,4 +1581,3 @@ void PMGLViewOptionsWidget::slotGLViewTypeChanged( int index )
    emit viewTypeDescriptionChanged();
 }
 
-#include "pmglview.moc"

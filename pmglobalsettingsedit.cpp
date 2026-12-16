@@ -110,7 +110,7 @@ void PMGlobalSettingsEdit::createTopWidgets()
    m_pRadiosityWidget = new QWidget( this );
    hl = new QHBoxLayout( m_pRadiosityWidget );
 //TODO PORT QT5    hl->setSpacing( QDialog::spacingHint() );
-   hl->setMargin( 0 );
+   hl->setContentsMargins( 0,0,0,0 );
    layout = new QGridLayout();
    hl->addLayout( layout );
    lbl = new QLabel( tr( "Brightness:" ), m_pRadiosityWidget );
@@ -325,4 +325,3 @@ void PMGlobalSettingsEdit::slotRadiosityClicked()
    emit sizeChanged();
 }
 
-#include "pmglobalsettingsedit.moc"

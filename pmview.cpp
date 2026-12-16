@@ -40,6 +40,8 @@ PMView::PMView( PMPart* part, QWidget* parent )
    //setBackgroundMode( Qt::PaletteBase );
 
    QVBoxLayout* layout = new QVBoxLayout( this );
+   layout->setSpacing( 0 );
+   layout->setContentsMargins( 0, 0, 0, 0 );
    m_pMainSplitter = new QSplitter( Qt::Horizontal, this );
    m_pMainSplitter->setObjectName( "MainSplitter" );
    m_pTreeEditSplitter = new QSplitter( Qt::Vertical, m_pMainSplitter );
@@ -61,8 +63,9 @@ PMView::PMView( PMPart* part, QWidget* parent )
    PMGLView* gl;
    
    QGridLayout* topLayout = new QGridLayout( glArea );
-   topLayout->setSpacing( 1 );
-   topLayout->setMargin( 1 );
+   topLayout->setSpacing( 0 );
+   topLayout->setContentsMargins( 0, 0, 0, 0 );
+   //topLayout->setMargin( 1 );
    gl = new PMGLView( part, PMGLView::PMViewPosZ, glArea );
    topLayout->addWidget( gl, 0, 0 );
    gl = new PMGLView( part, PMGLView::PMViewPosX, glArea );
@@ -122,4 +125,3 @@ void PMView::restoreConfig()
     return str;
 }*/
 
-#include "pmview.moc"

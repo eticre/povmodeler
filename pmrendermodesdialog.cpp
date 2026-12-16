@@ -289,7 +289,7 @@ PMRenderModeDialog::PMRenderModeDialog( const PMRenderMode& mode, QWidget* paren
    m_pTabWidget->addTab( tab, tr( "Size" ) );
    tabLayout = new QVBoxLayout( tab );
    tabLayout->setSpacing( 1 );
-   tabLayout->setMargin( 1 );
+   //tabLayout->setMargin( 1 );
 
    QHBoxLayout* sizeHelpLayout = new QHBoxLayout();
    tabLayout->addLayout( sizeHelpLayout );
@@ -337,7 +337,7 @@ PMRenderModeDialog::PMRenderModeDialog( const PMRenderMode& mode, QWidget* paren
    m_pTabWidget->addTab( tab, tr( "Quality" ) );
    tabLayout = new QVBoxLayout( tab );
    tabLayout->setSpacing( 1 );
-   tabLayout->setMargin( 1 );
+   //tabLayout->setMargin( 1 );
 
    QHBoxLayout* quHelpLayout = new QHBoxLayout();
    tabLayout->addLayout( quHelpLayout );
@@ -388,7 +388,7 @@ PMRenderModeDialog::PMRenderModeDialog( const PMRenderMode& mode, QWidget* paren
    m_pTabWidget->addTab( tab, tr( "Output" ) );
    tabLayout = new QVBoxLayout( tab );
    tabLayout->setSpacing( 1 );
-   tabLayout->setMargin( 1 );
+   //tabLayout->setMargin( 1 );
 
    m_pAlphaBox = new QCheckBox( tr( "Alpha" ), tab );
    tabLayout->addWidget( m_pAlphaBox );
@@ -647,5 +647,4 @@ void PMRenderModeDialog::slotToggled( bool )
    slotChanged();
 }
 
-#include "pmrendermodesdialog.moc"
 

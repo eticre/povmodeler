@@ -59,14 +59,14 @@ PMObjectSettings::PMObjectSettings( QWidget* parent )
    setContentsMargins(0,0,0,0);
    vlayout = new QVBoxLayout( this );
 
-   vlayout->setMargin( 0 );
+   vlayout->setContentsMargins( 0,0,0,0 );
    vlayout->setContentsMargins( 0, 0, 0, 0 );
 
    gb = new QGroupBox( ( "Subdivisions" ) );
    vlayout->addWidget( gb );
    gvl = new QVBoxLayout( gb );
    gvl->setContentsMargins( 0, 0, 0, 0 );
-   gvl->setMargin( 0 );
+   //gvl->setMargin( 0 );
 
    gvl->addSpacing( 10 );
    grid = new QGridLayout();
@@ -220,7 +220,7 @@ PMObjectSettings::PMObjectSettings( QWidget* parent )
    gb = new QGroupBox( ( "Sizes" ), this );
    vlayout->addWidget( gb );
    gvl = new QVBoxLayout( gb );
-   gvl->setMargin( 0 );
+   //gvl->setMargin( 0 );
    gvl->setContentsMargins( 0, 0, 0, 0 );
    gvl->addSpacing( 1 );
 
@@ -238,7 +238,7 @@ PMObjectSettings::PMObjectSettings( QWidget* parent )
    gb = new QGroupBox( ( "Camera Views" ), this );
    vlayout->addWidget( gb );
    gvl = new QVBoxLayout( gb );
-   gvl->setMargin( 0 );
+   //gvl->setMargin( 0 );
    gvl->setContentsMargins( 0, 0, 0, 0 );
    gvl->addSpacing( 1 );
    gvl->addSpacing( 1 );
@@ -565,4 +565,3 @@ void PMObjectSettings::applySettings()
       emit repaintViews();
 }
 
-#include "pmobjectsettings.moc"

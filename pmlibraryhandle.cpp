@@ -26,14 +26,13 @@
 //#include <qdom.h>
 #include <QtXml/QDomDocument>
 #include <QTextStream>
-#include <QTextCodec>
+//#include <QTextCodec>
 #include <QImage>
 
 
 //#include <QMessageBox>
 //#include <kstandarddirs.h>
 
-#include "pmdebug.h"
 
 PMLibraryHandle::PMLibraryHandle()
 {
@@ -224,9 +223,11 @@ PMLibraryHandle::PMResult PMLibraryHandle::saveLibraryInfo()
    // Save to the file
    QTextStream str( &file );
    //str.setEncoding( QTextStream::UnicodeUTF8 );
-   str.setCodec( QTextCodec::codecForName( "UTF-8" ) );
+   //str.setCodec( QTextCodec::codecForName( "UTF-8" ) );
+   str.setEncoding(QStringConverter::Utf8);
    str << doc.toString();
    file.close();
+   qCritical(  ) << "Vector has wrong size in PMColor::PMColor( const PMVector& v )\n";
 
    return PMLibraryHandle::Ok;
 }

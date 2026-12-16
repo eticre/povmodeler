@@ -8,7 +8,6 @@
  */
 
 #include "povmodeleradaptator.h"
-#include "povmodeleradaptator.moc"
 
 povmodelerAdaptor::povmodelerAdaptor(QObject *parent)
    : QDBusAbstractAdaptor(parent)

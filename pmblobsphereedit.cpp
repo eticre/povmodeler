@@ -105,4 +105,3 @@ bool PMBlobSphereEdit::isDataValid()
 }
 
 
-#include "pmblobsphereedit.moc"

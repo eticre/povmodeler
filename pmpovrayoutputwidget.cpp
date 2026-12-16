@@ -34,7 +34,7 @@ QSize PMPovrayOutputWidget::s_size = QSize( 800, 600 );
 PMPovrayOutputWidget::PMPovrayOutputWidget()
 {
     QVBoxLayout* topLayout = new QVBoxLayout( this );
-    topLayout->setMargin( 0 );
+    //topLayout->setMargin( 0 );
 
     m_pTextView = new QTextEdit();
     topLayout->addWidget( m_pTextView );
@@ -110,4 +110,3 @@ void PMPovrayOutputWidget::resizeEvent( QResizeEvent* ev )
    s_size = ev->size();
 }
 
-#include "pmpovrayoutputwidget.moc"

@@ -73,7 +73,7 @@ PMColorEdit::PMColorEdit( bool filterAndTransmit, QWidget* parent )
    m_pButton = new QPushButton();
 
    QVBoxLayout* topLayout = new QVBoxLayout( this );
-   topLayout->setMargin( 0 );
+   //topLayout->setMargin( 0 );
    QHBoxLayout* l = new QHBoxLayout();
 
    topLayout->addLayout( l );
@@ -254,4 +254,3 @@ void PMColorEdit::slotEditChanged()
    emit dataChanged();
 }
 
-#include "pmcoloredit.moc"

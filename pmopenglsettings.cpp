@@ -31,8 +31,7 @@ PMOpenGLSettings::PMOpenGLSettings( QWidget* parent )
 {
    QVBoxLayout* vlayout = new QVBoxLayout( this );
 //TODO PORT QT5    vlayout->setSpacing( QDialog::spacingHint() );
-   vlayout->setMargin( 0 );
-
+   vlayout->setContentsMargins(1,1,1,1);
    m_pDirect = new QCheckBox( tr( "Direct rendering" ), this );
    vlayout->addWidget( new QLabel( tr( "PovModeler must be restarted for the changes to take effect" ), this ) );
    vlayout->addWidget( m_pDirect );
@@ -59,4 +58,3 @@ void PMOpenGLSettings::applySettings()
    PMGLView::enableDirectRendering( m_pDirect->isChecked() );
 }
 
-#include "pmopenglsettings.moc"

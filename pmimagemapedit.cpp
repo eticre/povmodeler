@@ -262,8 +262,8 @@ void PMImageMapEdit::displayPaletteEntries( const QList<PMPaletteValue>& filters
       delete m_filterRemoveButtons.takeFirst();
 
    gl = new QGridLayout( m_pFiltersWidget );
-//TODO PORT QT5    gl->setSpacing( QDialog::spacingHint() );
-   gl->setMargin( 0 );
+   //TODO PORT QT5    gl->setSpacing( QDialog::spacingHint() );
+   //gl->setMargin( 0 );
 
    button = new QPushButton( m_pFiltersWidget );
    button->setIcon( addButtonIcon );
@@ -318,7 +318,7 @@ void PMImageMapEdit::displayPaletteEntries( const QList<PMPaletteValue>& filters
 
    gl = new QGridLayout( m_pTransmitsWidget );
 //TODO PORT QT5    gl->setSpacing( QDialog::spacingHint() );
-   gl->setMargin( 0 );
+   //gl->setMargin( 0 );
 
    button = new QPushButton( m_pTransmitsWidget );
    button->setIcon( addButtonIcon );
@@ -609,4 +609,3 @@ void PMImageMapEdit::slotRemoveTransmitEntry()
    }
 }
 
-#include "pmimagemapedit.moc"

@@ -17,4 +17,3 @@
 
 #include "pmviewbase.h"
 
-#include "pmviewbase.moc"

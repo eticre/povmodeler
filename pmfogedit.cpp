@@ -81,8 +81,9 @@ void PMFogEdit::createTopWidgets()
    m_pTurbulenceWidget = new QWidget( this );
    vl = new QVBoxLayout( m_pTurbulenceWidget );
 //TODO PORT QT5    vl->setSpacing( QDialog::spacingHint() );
-   vl->setMargin( 0 );
+   vl->setContentsMargins( 0,0,0,0 );
    hl = new QHBoxLayout();
+   hl->setContentsMargins( 0,0,0,0 );
    vl->addLayout( hl );
    lbl = new QLabel( tr( "Value: " ), m_pTurbulenceWidget );
    m_pTurbulenceVector = new PMVectorEdit( "x", "y", "z", m_pTurbulenceWidget);
@@ -252,4 +253,3 @@ void PMFogEdit::slotFogTypeChanged( int val )
    emit sizeChanged();
 }
 
-#include "pmfogedit.moc"

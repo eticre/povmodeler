@@ -138,4 +138,3 @@ void PMTextEdit::slotChooseFont()
    }   
 }
 
-#include "pmtextedit.moc"

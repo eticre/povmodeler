@@ -29,6 +29,7 @@ int main( int argc, char* argv[] )
    PMShell* shell = nullptr;
 
     QApplication app( argc, argv ); // PORTING SCRIPT: move this to before the KAboutData initialization
+
     QCommandLineParser parser;
     parser.addVersionOption();
     parser.addHelpOption();
